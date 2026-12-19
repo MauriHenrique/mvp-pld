@@ -1,0 +1,442 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f4f6;
+    color: #222;
+}
+
+
+/* LAYOUT PRINCIPAL  */
+
+.app {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    min-height: 100vh;
+}
+
+.sidebar {
+    background: #173b66;
+    color: white;
+    padding: 20px;
+}
+
+main {
+    padding: 20px;
+}
+
+
+/*   NAVEGAÇÃO  */
+
+.brand {
+    font-size: 18px; /* 20px */
+    font-weight: bold;
+}
+
+.brand small {
+    display: block;
+    margin-top: 3px;
+    font-size: 11px;
+    font-weight: normal;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 25px;
+}
+
+nav button {
+    padding: 10px;
+    border: none;
+    border-radius: 3px;
+    background: transparent;
+    color: white;
+    text-align: left;
+    cursor: pointer;
+}
+
+nav button:hover,
+nav button.active {
+    background: #24588f;
+}
+
+
+/* CONTEÚDO */
+
+.topbar {
+    margin-bottom: 15px;
+}
+
+.topbar h2 {
+    margin: 0;
+}
+
+.pagina h1 {
+    margin-top: 0;
+}
+
+
+/* CAMPOS */
+
+.newItem {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: white;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.campo label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.campo input,
+input,
+select {
+    padding: 9px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.descricao {
+    flex: 1;
+}
+
+#newSymbol {
+    width: 90px;
+}
+
+
+/* BUSCAS */
+
+.busca-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+
+/* BOTÕES */
+
+/* Estilo base */
+.addBtn,
+.cancelBtn,
+.cleanBtn,
+.btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Botão principal */
+.addBtn,
+.btn {
+    background: #173b66;
+    color: white;
+}
+
+.addBtn:hover,
+.btn:hover {
+    background: #24588f;
+}
+
+/* Botão cancelar */
+.cancelBtn {
+    background: #ce4646;
+    color: white;
+}
+
+.cancelBtn:hover {
+    background: #ff7979;
+}
+
+/* Botão limpar */
+.cleanBtn {
+    background: #E5E7EB;
+    color: #333;
+}
+
+.cleanBtn:hover {
+    background: #9a9ea5;
+}
+
+
+.acoes {
+    white-space: nowrap;
+}
+
+.btnAcao {
+    padding: 4px 7px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.btnAcao:hover {
+    transform: scale(1.15);
+}
+
+.btnAceitar {
+    color: green;
+}
+
+.btnCancelar {
+    color: orange;
+}
+
+.btnExcluir {
+    color: red;
+}
+
+
+/* TABELAS */
+
+.items {
+    overflow: hidden;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: white;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+    font-size: 12px;
+}
+
+th {
+    background: #f0f0f0;
+    font-size: 13px;
+}
+
+tbody tr:hover {
+    background: #f8f8f8;
+}
+
+th:last-child,
+td:last-child {
+    width: 50px;
+    text-align: center;
+}
+
+
+/* AÇÕES DAS TABELAS */
+
+.close,
+.edit {
+    width: 22px;
+    margin: 0 5px;
+    font-size: 20px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.close {
+    color: #c43f3f;
+}
+
+.edit {
+    color: #24588f;
+}
+
+
+/*  COTAÇÃO */
+
+.cotacao-form {
+    display: block;
+}
+
+.cotacao-linha {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.cotacao-linha:last-child {
+    margin-bottom: 0;
+}
+
+.cotacao-linha .campo,
+.cotacao-linha .cliente,
+.cotacao-linha .banco,
+.cotacao-linha .moeda {
+    flex: 1;
+}
+
+.cotacao-linha .operacao {
+    flex: 0.5;
+}
+
+.cotacao-linha input,
+.cotacao-linha select {
+    width: 100%;
+}
+
+
+/* STATUS LEGENDA */
+
+.legenda-status {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 50px;
+    font-size: 13px;
+}
+
+.legenda-status span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.status {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.status.ativa {
+    background: #24588f;
+}
+
+.status.aceita {
+    background: green;
+}
+
+.status.cancelada {
+    background: red;
+}
+
+.status.expirada {
+    background: gray;
+}
+
+
+/* STATUS COTAÇÕE*/
+
+.status-ativa,
+.status-aceita,
+.status-cancelada,
+.status-expirada {
+    font-weight: bold;
+}
+
+.status-ativa span,
+.status-aceita span,
+.status-cancelada span,
+.status-expirada span {
+    padding: 4px 8px;
+    border-radius: 12px;
+}
+
+.status-ativa span {
+    color: #24588f;
+    background: #dceafa;
+}
+
+.status-aceita span {
+    color: green;
+    background: #dff3df;
+}
+
+.status-cancelada span {
+    color: red;
+    background: #f8dddd;
+}
+
+.status-expirada span {
+    color: gray;
+    background: #e5e5e5;
+}
+
+
+/* Destaque do valor em moeda estrangeira (telas Cotações e Análise PLD) */
+
+.valor-destaque {
+    font-weight: bold;
+}
+
+
+/* ANÁLISE PLD */
+
+.pld-descricao {
+    font-size: 14px;
+    color: #555;
+}
+
+.pld-aviso {
+    font-size: 14px;
+    color: #7a5a00;
+    background: #fff6d6;
+    border-left: 4px solid #e0b000;
+    padding: 8px 12px;
+    border-radius: 4px;
+}
+
+.pld-acoes {
+    display: flex;
+    justify-content: flex-end;   /* botão alinhado à direita, acima da coluna Ações */
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.pld-acoes button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.pld-resumo {
+    font-size: 14px;
+    color: #555;
+}
+
+.pld-vazio {
+    text-align: center;
+    color: #777;
+}
+
+.pld-normal span,
+.pld-suspeita span {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+.pld-normal span {
+    color: green;
+    background: #dff3df;
+}
+
+.pld-suspeita span {
+    color: red;
+    background: #f8dddd;
+}

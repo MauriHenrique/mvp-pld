@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Cotação Eletrônica</title>
+
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+
+    <body>
+
+        <div class="app">
+
+            <!-- Menu lateral -->
+            <aside class="sidebar">
+                <div class="brand">
+                    Cotação Eletrônica
+                    <small>Sistema de Cotações Cambiais</small>
+                </div>
+
+                <nav>
+                    <!-- <button class="active" data-page="dashboard"> Dashboard </button> -->
+                    <button class="active"data-page="cotacoes"> Cotações </button>
+                    <button data-page="clientes"> Clientes </button>
+                    <button data-page="bancos"> Bancos </button>
+                    <button data-page="moedas"> Moedas </button>
+                    <button data-page="pld"> Análise PLD </button>
+                    <button type="button" onclick="window.open('http://127.0.0.1:5000/openapi/swagger', '_blank')">Swagger</button>
+                    <!-- <a href="http://127.0.0.1:5000/openapi/swagger" target="_blank"> Swagger </a> -->
+                </nav>
+            </aside>
+
+
+            <main>
+                <!-- DASHBOARD -->
+                <section id="dashboard" class="pagina">
+                    <h1>Cotação Eletrônica</h1>
+                    <p>Sistema para gerenciamento de cotações cambiais.</p>
+                    <p>Utilize o menu lateral para acessar as funcionalidades.</p>
+                </section>
+
+
+                <!-- MOEDAS -->
+                <section id="moedas" class="pagina" style="display: none;">
+                    <header>
+                        <div class="title"><h1>Lista de Moedas</h1></div>
+                    </header>
+
+                    <!-- Cadastro de moeda -->
+                    <section class="newItem">
+
+                        <div class="campo">
+                            <label for="newSymbol">Símbolo</label>
+                            <input
+                                type="text"
+                                id="newSymbol"
+                                maxlength="3"
+                                placeholder="ABC">
+                        </div>
+
+                        <div class="campo descricao">
+                            <label for="newDescription">Descrição</label>
+                            <input
+                                type="text"
+                                id="newDescription"
+                                maxlength="100"
+                                placeholder="Descrição da Moeda">
+                        </div>
+
+                        <button
+                            type="button"
+                            onclick="newItem(event)"
+                            class="addBtn">
+                            Adicionar
+                        </button>
+
+                    </section>
+
+
+                    <!-- Lista de moedas -->
+                    <section class="items">
+                        <table id="myTable">
+                            <thead>
+                                <tr>
+                                    <th>Símbolo</th>
+                                    <th>Descrição</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="moedas-body">
+                                <!-- lista de moedas aqui -->
+                            </tbody>
+                        </table>
+                    </section>
+                    
+                    <br><br>
+                    <p style="font-size: 12px; color: #777575; font-family: 'Courier New' ">
+                        <strong>Exemplos de moedas:</strong><br>
+                        USD - Dólar americano<br>
+                        EUR - Euro<br>
+                        JPY - Iene japonês<br>
+                        GBP - Libra esterlina<br>
+                        CNY - Yuan chinês
+                    </p>
+                </section>
+
+
+                <!-- CLIENTES -->
+                <section id="clientes" class="pagina" style="display: none;">
+
+                    <header>
+                        <div class="title">
+                            <h1>Lista de Clientes</h1>
+                        </div>
+                    </header>
+
+
+                    <!-- Cadastro de cliente -->
+                    <section class="newItem">
+
+                        <div class="campo">
+                            <label for="newClient">Cliente</label>
+                            <input
+                                type="text"
+                                id="newClient"
+                                maxlength="200"
+                                placeholder="Nome do Cliente">
+                        </div>
+
+                        <div class="campo documento">
+                            <label for="newDoc">Documento</label>
+                            <input
+                                type="text"
+                                id="newDoc"
+                                maxlength="14"
+                                placeholder="CPF ou CNPJ do Cliente">
+                        </div>
+
+                        <button
+                            id="btnCliente" 
+                            type="button"
+                            onclick="newItemCliente(event)"
+                            class="addBtn">
+                            Adicionar
+                        </button>
+
+                        <button id="btnCancelarCliente"
+                            type="button"
+                            onclick="cancelarEdicaoCliente(event)"
+                            style="display: none;"
+                            class="cancelBtn">
+                            Cancelar
+                        </button>
+
+                    </section>
+
+                    <div class="busca-container">
+                        <input
+                            type="text"
+                            id="buscarCliente"
+                            placeholder="Buscar cliente pelo nome">
+
+                        <button
+                            type="button"
+                            onclick="buscarCliente()"
+                            class="addBtn">
+                            Buscar
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="limparBuscaCliente()"
+                            class="cleanBtn">
+                            Limpar
+                        </button>
+                    </div>
+
+                    <!-- Lista de clientes -->
+                    <section class="items">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Documento</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="clientes-body"></tbody>
+
+                        </table>
+
+                    </section>
+
+                </section>
+
+
+                <!-- BANCOS -->
+                <section id="bancos" class="pagina" style="display: none;">
+
+                    <header>
+                        <div class="title">
+                            <h1>Lista de Bancos</h1>
+                        </div>
+                    </header>
+
+                    <!-- Cadastro de banco -->
+                    <section class="newItem">
+
+                        <div class="campo">
+                            <label for="newBanco">Banco</label>
+                            <input
+                                type="text"
+                                id="newBanco"
+                                placeholder="Nome do Banco">
+                        </div>
+
+                        <button
+                            id="btnBanco"
+                            type="button"
+                            onclick="newItemBanco(event)"
+                            class="addBtn">
+                            Adicionar
+                        </button>
+
+                        <button type="button"
+                                id="btnCancelarBanco"
+                                onclick="cancelarEdicaoBanco(event)"
+                                style="display: none;"
+                                class="cancelBtn">
+                            Cancelar
+                        </button>
+
+                    </section>
+
+                    <!-- Lista de bancos -->
+                    <section class="items">
+                        <table id="tabelaBancos">
+                            <thead>
+                                <tr>
+                                    <th>Banco</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="bancos-body"> </tbody>
+                        </table>
+                    </section>
+
+                </section>
+
+
+                <!-- COTAÇÕES -->
+                <section id="cotacoes" class="pagina" style="display: none;">
+
+                    <header>
+                        <div class="title">
+                            <h1>Cotações</h1>
+                        </div>
+                    </header>
+
+
+                    <!-- Cadastro / edição da cotação -->
+                    <section class="newItem cotacao-form">
+
+                        <!-- Linha 1 -->
+                        <div class="cotacao-linha">
+
+                            <div class="campo cliente">
+                                <label for="cotCliente">Cliente</label>
+                                <select id="cotCliente">
+                                    <option value="">Selecione o cliente</option>
+                                </select>
+                            </div>
+
+                            <div class="campo banco">
+                                <label for="cotBanco">Banco</label>
+                                <select id="cotBanco">
+                                    <option value="">Selecione o banco</option>
+                                </select>
+                            </div>
+
+                            <div class="campo moeda">
+                                <label for="cotMoeda">Moeda</label>
+                                <select id="cotMoeda">
+                                    <option value="">Selecione a moeda</option>
+                                </select>
+                            </div>
+
+                            <div class="campo operacao">
+                                <label for="cotOperacao">Operação</label>
+                                <select id="cotOperacao">
+                                    <option value="COMPRA">Compra</option>
+                                    <option value="VENDA">Venda</option>
+                                </select>
+                            </div>
+
+                            <div class="campo">
+                                <label for="cotPaisExterior">País do banco no exterior</label>
+                                <select id="cotPaisExterior"></select>
+                            </div>
+
+                            <div class="campo">
+                                <label for="cotTipoPagamento">Tipo de pagamento</label>
+                                <select id="cotTipoPagamento"></select>
+                            </div>
+
+                        </div>
+
+                        <!-- Linha 2 -->
+                        <div class="cotacao-linha">
+
+                            <div class="campo">
+                                <label for="cotValorME">Valor ME</label>
+                                <input
+                                    type="number"
+                                    id="cotValorME"
+                                    step="0.01"
+                                    placeholder="0,00">
+                            </div>
+
+                            <button type="button"  class="addBtn" id="btnBuscarTaxa" title="Busca de moeda em uma API externa (Opcional) teste">
+                                Buscar Taxa
+                            </button>
+
+                            <div class="campo">
+                                <label for="cotTaxaReferencia">Taxa Referência</label>
+                                <input
+                                    type="number"
+                                    id="cotTaxaReferencia"
+                                    step="0.0001"
+                                    placeholder="0,0000">
+                            </div>
+
+                            <button type="button"  class="addBtn" id="btnIgualarTaxa" title="Iguala a taxa">
+                                =
+                            </button>
+
+                            <div class="campo">
+                                <label for="cotTaxaOferecida">Taxa Oferecida</label>
+                                <input
+                                    type="number"
+                                    id="cotTaxaOferecida"
+                                    step="0.0001"
+                                    placeholder="0,0000">
+                            </div>
+
+
+
+                            <div class="campo">
+                                <label for="cotSpread">Spread (%)</label>
+                                <input
+                                    type="text"
+                                    id="cotSpread"
+                                    value="0,000"
+                                    readonly>
+                            </div>
+
+                            <div class="campo">
+                                <label for="cotValorMN">Valor MN</label>
+                                <input
+                                    type="text"
+                                    id="cotValorMN"
+                                    value="0,00"
+                                    readonly>
+                            </div>
+
+                            <button type="button" class="addBtn" id="btnSalvarCotacao">
+                                Salvar
+                            </button>
+
+                        </div>
+
+                    </section>                    
+
+
+                    <!-- Lista de cotações -->
+                    <section class="lista">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Cliente</th>
+                                    <th>Banco</th>
+                                    <th>Moeda</th>
+                                    <th>Operação</th>
+                                    <th>Valor ME</th>
+                                    <th>Taxa</th>
+                                    <th>Spread</th>
+                                    <th>Valor MN</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="cotacoes-body">
+                            </tbody>
+
+                        </table>
+                        <div class="legenda-status">
+                            <span><b class="status ativa"></b> Ativa</span>
+                            <span><b class="status aceita"></b> Aceita</span>
+                            <span><b class="status cancelada"></b> Cancelada</span>
+                            <span><b class="status expirada"></b> Expirada (10min)</span>
+                        </div>
+                    </section>
+
+                </section>
+
+                <!-- ANÁLISE PLD -->
+                <section id="pld" class="pagina" style="display: none;">
+
+                    <header>
+                        <div class="title">
+                            <h1>Análise PLD</h1>
+                        </div>
+                    </header>
+
+                    <p class="pld-descricao">
+                        Análise pós-operação das remessas (cotações aceitas) para
+                        prevenção à lavagem de dinheiro. Clique em <strong>Analisar</strong>
+                        e o modelo classifica a remessa como <strong>normal</strong>
+                        ou <strong>suspeita</strong>.
+                    </p>
+
+                    <p class="pld-aviso">
+                        ⚠️ Somente cotações com status <span class="status-aceita"><span>ACEITA</span></span> aparecem nesta lista.
+                        Para analisar uma remessa, aceite a cotação na tela <strong>Cotações</strong>.
+                    </p>
+
+                    <div class="pld-acoes">
+                        <span id="pld-resumo" class="pld-resumo"></span>
+                        <button id="btnAnalisarTodas" class="addBtn" type="button" onclick="analisarTodas()">
+                            Analisar todas
+                        </button>
+                    </div>
+
+
+                    <!-- Lista de remessas -->
+                    <section class="lista">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Cliente</th>
+                                    <th>Banco</th>
+                                    <th>Moeda</th>
+                                    <th>Operação</th>
+                                    <th>País exterior</th>
+                                    <th>Pagamento</th>
+                                    <th>Valor ME</th>
+                                    <th>Resultado</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="pld-body">
+                            </tbody>
+
+                        </table>
+
+                    </section>
+
+                </section>
+            </main>
+        </div>
+
+        <script src="js/api.js"></script>
+        <script src="js/moeda.js"></script>
+        <script src="js/cliente.js"></script>
+        <script src="js/banco.js"></script>
+        <script src="js/cotacao.js"></script>
+        <script src="js/pld.js"></script>
+        <script src="js/app.js"></script>
+    </body>
+</html>

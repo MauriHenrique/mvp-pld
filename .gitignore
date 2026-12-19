@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+mvp/
+.pytest_cache/
+
+# Banco e logs locais (são recriados quando a API sobe)
+api/database/
+api/log/
+
+# Editor / sistema
+.vscode/
+.DS_Store
+Thumbs.db
+.env

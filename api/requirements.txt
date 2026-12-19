@@ -1,0 +1,20 @@
+Flask
+Flask-Cors
+flask-openapi3[swagger]
+Flask-SQLAlchemy
+pydantic
+SQLAlchemy
+SQLAlchemy-Utils
+typing_extensions
+werkzeug
+requests
+
+# Machine Learning: a versão do scikit-learn precisa ser a MESMA usada para
+# gerar o MachineLearning/pipelines/modelo_pld.pkl no notebook de treino.
+scikit-learn==1.9.1
+joblib
+pandas
+numpy
+
+# Testes automatizados
+pytest
